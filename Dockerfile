@@ -13,8 +13,8 @@ COPY mvnw mvnw.cmd ./
 # Copy source code
 COPY src ./src
 
-# Build the application
-RUN ./mvnw clean package -DskipTests -q
+# Make mvnw executable and build the application
+RUN chmod +x ./mvnw && ./mvnw clean package -DskipTests -q
 
 # Stage 2: Runtime stage
 FROM eclipse-temurin:21-jre-alpine
