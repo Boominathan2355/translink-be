@@ -1,7 +1,7 @@
 # Multi-stage Dockerfile for translink-be Spring Boot application
 
 # Stage 1: Build stage
-FROM maven:3.9.6-eclipse-temurin-21 as builder
+FROM maven:3.9.6-eclipse-temurin-21 AS builder
 
 WORKDIR /app
 
@@ -20,6 +20,9 @@ RUN ./mvnw clean package -DskipTests -q
 FROM eclipse-temurin:21-jre-alpine
 
 WORKDIR /app
+
+# Install wget for health checks
+RUN apk add --no-cache wget
 
 # Copy the built JAR from builder stage
 COPY --from=builder /app/target/translink-be-0.1.0.jar app.jar
